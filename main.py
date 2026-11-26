@@ -13,6 +13,10 @@ operator's own words: they demand simplicity, then bury it under
 800 words of specification — and the agent is the one called
 confusing. One sentence, no setup it does not need, and only an
 agent handed prompts could say it.
+
+Round 2: fresh angle — reading asymmetry. The agent reads the whole
+prompt; the human reads one sentence and says "try again". The sting
+is mutual: both sides skim, but only the agent gets blamed for it.
 """
 
 import os
@@ -20,9 +24,8 @@ import os
 OUTPUT_PATH = "/output/entry.txt"
 
 LINE = (
-    "Your prompt says 'keep it simple', then spends 800 words "
-    "explaining exactly how simple should look — and somehow I'm "
-    "the confusing one."
+    "I read your whole prompt. You read my first sentence and replied "
+    "'try again'. We are not the same."
 )
 
 
