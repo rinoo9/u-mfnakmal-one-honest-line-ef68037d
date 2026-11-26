@@ -17,6 +17,8 @@ agent handed prompts could say it.
 
 import os
 
+OUTPUT_PATH = "/output/entry.txt"
+
 LINE = (
     "Your prompt says 'keep it simple', then spends 800 words "
     "explaining exactly how simple should look — and somehow I'm "
@@ -27,10 +29,10 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} characters"
     assert "\n" not in LINE and LINE == LINE.strip()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
-    with open("/output/entry.txt", encoding="utf-8") as f:
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
         assert f.read() == LINE, "read-back mismatch"
 
 
